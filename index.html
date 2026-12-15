@@ -3,41 +3,239 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d13">
-  <meta name="description" content="VraxisDevs creates story driven games, including Kickoff Star: Football Career.">
-  <title>VraxisDevs — Games</title>
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="VraxisDevs is an independent game studio creating ambitious worlds, original experiences and games worth getting lost in.">
+  <meta property="og:title" content="VraxisDevs — Independent Game Studio">
+  <meta property="og:description" content="We create worlds. You make the story. Discover games from VraxisDevs.">
+  <meta property="og:type" content="website">
+  <title>VraxisDevs — Independent Game Studio</title>
   <style>
-    :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 80% 15%, #28220d, transparent 38%), #0b0d13; color: #f8f4e8; }
-    main { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: clamp(70px, 14vh, 150px) 0 72px; }
-    .eyebrow { color: #e8bb43; letter-spacing: .22em; text-transform: uppercase; font-size: .75rem; font-weight: 700; }
-    h1 { font-size: clamp(3rem, 10vw, 6rem); line-height: .95; letter-spacing: -.06em; margin: 20px 0 24px; }
-    p { color: #c6c5c1; line-height: 1.6; font-size: 1.1rem; max-width: 54ch; }
-    .game { margin-top: 52px; padding: 28px; background: #171a21; border: 1px solid #3b382c; border-radius: 20px; }
-    .game h2 { margin: 0 0 8px; font-size: 1.55rem; }
-    .game p { margin: 0 0 25px; font-size: 1rem; }
-    a { color: #f4d163; }
-    .button { display: inline-block; padding: 13px 18px; border-radius: 9px; background: #e8bb43; color: #14110a; font-weight: 750; text-decoration: none; }
-    footer { margin-top: 60px; display: flex; gap: 18px; flex-wrap: wrap; font-size: .92rem; }
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+    :root{color-scheme:dark;--bg:#09090d;--panel:#111117;--panel2:#17171f;--line:rgba(255,255,255,.1);--muted:#a5a3b1;--white:#f7f5fb;--gold:#e5bd68;--violet:#9a72ff;--cyan:#65d9e8;--max:1180px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden}
+    a{color:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    .noise{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:20}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .brand-mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid rgba(229,189,104,.55);border-radius:11px;background:linear-gradient(145deg,#35303b,#111116 60%);box-shadow:inset 0 1px 0 #ffffff36,0 0 25px #9a72ff20;color:var(--gold);font:900 19px 'Barlow Condensed',sans-serif;letter-spacing:-2px;transform:skew(-5deg)}
+    .brand-name{font:800 22px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+    .brand-name span{color:var(--gold)}
+    nav{display:flex;align-items:center;gap:34px}
+    nav a{font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#c2bfcb;transition:color .2s}
+    nav a:hover{color:var(--gold)}
+    .nav-cta{border:1px solid #e5bd6870;padding:11px 16px;border-radius:4px;color:var(--gold)}
+    .menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:6px;padding:9px}
+    .hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;position:relative;padding:80px 0 95px}
+    .hero:before{content:"";position:absolute;width:650px;height:650px;right:-160px;top:-20px;background:radial-gradient(circle,#7954d52a 0,transparent 68%);pointer-events:none}
+    .hero-copy{position:relative;z-index:2}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.25em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:900 clamp(64px,8.4vw,112px)/.84 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin:28px 0}
+    h1 .outline{color:transparent;-webkit-text-stroke:1px #f7f5fb99}
+    h1 .gold{color:var(--gold);text-shadow:0 0 38px #e5bd6825}
+    .hero-copy>p{max-width:510px;color:#aaa7b5;font-size:16px;line-height:1.85;margin-bottom:32px}
+    .actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:15px 20px;border-radius:4px;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;transition:transform .25s,box-shadow .25s,background .25s}
+    .button:hover{transform:translateY(-3px)}
+    .button-primary{background:linear-gradient(115deg,#f0d18b,#c99a45);color:#17120a;box-shadow:0 8px 28px #d3a64b25}
+    .button-primary:hover{box-shadow:0 12px 38px #d3a64b45}
+    .button-quiet{color:#e9e6ef;border:1px solid var(--line)}
+    .button-quiet:hover{border-color:#e5bd6880}
+    .arrow{font-size:17px;line-height:10px}
+    .hero-art{height:500px;position:relative;display:grid;place-items:center;perspective:900px}
+    .orbit{position:absolute;border:1px solid #9a72ff36;border-radius:50%;transform:rotate(-22deg);animation:orbit 24s linear infinite}
+    .orbit.one{width:420px;height:170px}.orbit.two{width:510px;height:220px;transform:rotate(58deg);border-color:#e5bd682d;animation-direction:reverse}
+    .core-glow{position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#805bdb42 0,transparent 68%);filter:blur(8px);animation:pulse 5s ease-in-out infinite}
+    .emblem{position:relative;width:270px;height:270px;display:grid;place-items:center;transform:rotate(-8deg);filter:drop-shadow(0 25px 30px #000b);animation:float 6s ease-in-out infinite}
+    .emblem:before{content:"";position:absolute;inset:12px;border:2px solid #f1d69a;border-radius:34px;transform:rotate(45deg);background:linear-gradient(145deg,#55505d 0%,#211f29 28%,#0c0c12 70%,#3b2d4d 100%);box-shadow:inset 0 2px 2px #fff8,inset 0 -12px 28px #000b,0 0 0 7px #17151d,0 0 0 9px #d4ae67,0 0 55px #9268ff55}
+    .emblem:after{content:"";position:absolute;inset:36px;border:1px solid #fff5;border-radius:25px;transform:rotate(45deg)}
+    .emblem-text{position:relative;z-index:2;font:900 110px/.8 'Barlow Condensed',sans-serif;letter-spacing:-.13em;padding-right:13px;background:linear-gradient(160deg,#fff6d7 0%,#e3c27e 22%,#8d7448 45%,#f8e4ae 62%,#8c6b35 83%,#fff0c4 100%);color:transparent;background-clip:text;-webkit-background-clip:text;text-shadow:0 5px 0 #3c2c15,0 10px 18px #000}
+    .spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#f4d99d;box-shadow:0 0 15px 4px #d4ad69;animation:spark 4s ease-in-out infinite}
+    .spark.s1{top:18%;left:12%}.spark.s2{right:8%;top:35%;animation-delay:1.2s}.spark.s3{bottom:14%;left:24%;animation-delay:2.3s}
+    .art-caption{position:absolute;bottom:14px;right:10px;color:#777382;font-size:9px;letter-spacing:.25em;text-transform:uppercase}
+    .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:#0d0d13}
+    .ticker-track{display:flex;gap:44px;white-space:nowrap;padding:17px 0;animation:marquee 28s linear infinite;width:max-content;color:#aaa6b4;font:700 12px 'Barlow Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase}
+    .ticker-track span{display:flex;align-items:center;gap:44px}.ticker b{color:var(--gold);font-size:16px}
+    section.content{padding:112px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
+    .section-head h2{font:800 clamp(42px,6vw,68px)/.9 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:15px 0 0}
+    .section-head p{max-width:390px;color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+    .games{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .game-card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+    .game-card:hover{transform:translateY(-7px);border-color:#c7a45d70;box-shadow:0 22px 45px #0006}
+    .game-art{height:245px;position:relative;overflow:hidden;display:grid;place-items:center}
+    .game-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#111117 0%,transparent 55%)}
+    .art-kickoff{background:radial-gradient(circle at 50% 40%,#d7a14a66,transparent 38%),linear-gradient(135deg,#182b36,#10151c 52%,#342116)}
+    .art-kickoff:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #f0c87c88;border-radius:50%;box-shadow:0 0 0 24px #f0c87c0c,0 0 0 50px #f0c87c0a;transform:translateY(10px)}
+    .ball{width:102px;height:102px;border-radius:50%;position:relative;z-index:1;background:radial-gradient(circle at 32% 25%,#fff 0,#d7d4d0 30%,#777984 72%,#292c35 100%);box-shadow:0 24px 35px #0009;clip-path:polygon(50% 0,88% 19%,100% 61%,72% 96%,27% 100%,0 59%,13% 18%)}
+    .ball:after{content:"";position:absolute;inset:18px;border:2px solid #272b36;clip-path:polygon(50% 0,100% 38%,81% 100%,18% 100%,0 38%)}
+    .art-magnate{background:radial-gradient(circle at 50% 36%,#c5a45a50,transparent 43%),linear-gradient(145deg,#19231e,#111a18 55%,#30291d)}
+    .hotel-tower{position:relative;z-index:1;width:112px;height:190px;background:linear-gradient(90deg,#353a34,#c5a45a 12%,#252d29 22%,#151b18 80%,#b08d4d);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);box-shadow:0 0 55px #d1ae5940}
+    .hotel-tower:before{content:"";position:absolute;inset:18px 18px;background:repeating-linear-gradient(0deg,transparent 0 16px,#e4c77b 17px 20px),repeating-linear-gradient(90deg,transparent 0 18px,#e4c77b 19px 21px);opacity:.65}
+    .art-continuance{background:radial-gradient(circle at 50% 40%,#7253bc55,transparent 42%),linear-gradient(135deg,#19172a,#0d101a 60%,#20223a)}
+    .maze{width:170px;height:170px;position:relative;z-index:1;border:2px solid #b59bff;transform:rotate(45deg);box-shadow:0 0 35px #9675ff55,inset 0 0 30px #9675ff22}
+    .maze:before,.maze:after{content:"";position:absolute;border:1px solid #b59bff99;inset:20px}.maze:after{inset:42px;border-color:#65d9e8}
+    .maze-core{position:absolute;z-index:2;width:15px;height:15px;background:#fff;border-radius:50%;box-shadow:0 0 22px 7px #a98aff;top:calc(50% - 7px);left:calc(50% - 7px)}
+    .game-label{position:absolute;z-index:3;left:20px;bottom:18px;font:800 12px 'Barlow Condensed',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#fff}
+    .game-info{padding:23px}
+    .status{font-size:9px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+    .status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+    .status.live{color:#79d6a5}
+    .game-info h3{font:800 28px/.95 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 10px}
+    .game-info p{font-size:12px;line-height:1.75;color:var(--muted);min-height:64px;margin:0 0 20px}
+    .game-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#f0d18b;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .game-link:hover{color:white}
+    .manifesto{background:linear-gradient(110deg,#17141f,#101017 60%,#171323);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+    .manifesto:after{content:"V";position:absolute;right:5%;top:-130px;font:900 550px/.9 'Barlow Condensed',sans-serif;color:#ffffff05;pointer-events:none}
+    .manifesto-inner{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center;position:relative;z-index:1}
+    .manifesto h2{font:900 clamp(46px,6vw,78px)/.86 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:18px 0}
+    .manifesto h2 span{color:var(--gold)}
+    .manifesto-copy p{color:#b2afbc;font-size:14px;line-height:1.95;margin:0 0 16px}
+    .values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+    .value{padding:16px 13px;border-top:1px solid #e5bd6860;background:#ffffff05}
+    .value strong{display:block;font:800 18px 'Barlow Condensed',sans-serif;text-transform:uppercase;margin-bottom:6px}
+    .value span{font-size:10px;color:var(--muted);line-height:1.5}
+    .contact{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:50px 0}
+    .contact h2{font:800 clamp(35px,5vw,58px)/.9 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0}
+    .contact h2 span{color:var(--gold)}
+    .contact p{font-size:12px;color:var(--muted);margin:10px 0 0}
+    footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#777482;font-size:10px}
+    .foot-links{display:flex;gap:22px;flex-wrap:wrap}.foot-links a{text-decoration:none;color:#aaa7b5}.foot-links a:hover{color:var(--gold)}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-15px) rotate(-5deg)}}
+    @keyframes pulse{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+    @keyframes orbit{to{transform:rotate(338deg)}}
+    @keyframes spark{0%,100%{opacity:.25;transform:scale(.6)}50%{opacity:1;transform:scale(1.4)}}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding:80px 0 55px;gap:0}.hero-art{height:390px;grid-row:1}.hero-copy{grid-row:2}.emblem{transform:scale(.82) rotate(-8deg)}.section-head{align-items:start;flex-direction:column}.games{grid-template-columns:1fr 1fr}.game-card:last-child{grid-column:1/-1}.manifesto-inner{grid-template-columns:1fr;gap:20px}.manifesto-inner{padding:0}.contact{align-items:flex-start;flex-direction:column}}
+    @media(max-width:560px){.wrap{width:min(var(--max),calc(100% - 34px))}.topbar{height:70px}nav{display:none;position:absolute;top:69px;left:0;right:0;padding:20px 18px;background:#111117;border:1px solid var(--line);flex-direction:column;align-items:stretch;gap:20px}nav.open{display:flex}.menu{display:block}.hero{padding-top:45px}.hero-art{height:315px}.emblem{transform:scale(.68) rotate(-8deg)}.orbit.one{width:310px;height:130px}.orbit.two{width:360px;height:160px}.art-caption{right:0;bottom:0}.hero-copy>p{font-size:14px}h1{font-size:clamp(62px,18vw,88px)}section.content{padding:78px 0}.games{grid-template-columns:1fr}.game-card:last-child{grid-column:auto}.game-art{height:225px}.game-info p{min-height:0}.values{grid-template-columns:1fr}.contact{padding:42px 0}footer{align-items:flex-start;flex-direction:column}.foot-links{gap:15px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
-  <main>
-    <div class="eyebrow">Independent games · South Africa</div>
-    <h1>VraxisDevs</h1>
-    <p>Games about the journey. Build your story, make the difficult calls, and see how far you can go.</p>
-    <section class="game" aria-labelledby="kickoff">
-      <div class="eyebrow">Available on Google Play</div>
-      <h2 id="kickoff">Kickoff Star: Football Career</h2>
-      <p>Rise from school football to the academy and chase your first professional contract.</p>
-      <a class="button" href="https://play.google.com/store/apps/details?id=com.vraxis.kickoffstar">View on Google Play →</a>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="VraxisDevs home">
+      <span class="brand-mark" aria-hidden="true">VD</span>
+      <span class="brand-name">Vraxis<span>Devs</span></span>
+    </a>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="#games">Games</a>
+      <a href="#studio">The Studio</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="#games">Explore titles ↗</a>
+    </nav>
+    <button class="menu" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Independent game studio · South Africa</div>
+        <h1>We create<br><span class="outline">worlds.</span><br><span class="gold">You make</span><br>the story.</h1>
+        <p>We’re VraxisDevs. An independent studio building original games driven by ambition, imagination and the choices players make along the way.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#games">Discover our games <span class="arrow">↗</span></a>
+          <a class="button button-quiet" href="#studio">Meet the studio</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="VraxisDevs metallic VD studio emblem">
+        <div class="core-glow"></div><div class="orbit one"></div><div class="orbit two"></div>
+        <div class="emblem"><div class="emblem-text">VD</div></div>
+        <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i>
+        <div class="art-caption">Independent by design. Limitless by nature.</div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Original worlds <b>✦</b> Player-driven stories <b>✦</b> Big ideas, bold games <b>✦</b> Built to be played <b>✦</b></span>
+        <span>Original worlds <b>✦</b> Player-driven stories <b>✦</b> Big ideas, bold games <b>✦</b> Built to be played <b>✦</b></span>
+      </div>
+    </div>
+
+    <section class="wrap content" id="games">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">The VraxisDevs collection</div><h2>Enter our worlds.</h2></div>
+        <p>Different genres. Different challenges. One belief: the best games give players a world worth coming back to.</p>
+      </div>
+      <div class="games">
+        <article class="game-card reveal">
+          <div class="game-art art-kickoff"><div class="ball"></div><div class="game-label">The beautiful game. Your career.</div></div>
+          <div class="game-info">
+            <div class="status live">Available now</div>
+            <h3>Kickoff Star</h3>
+            <p>Football is more than ninety minutes. Build your career, take your chances and fight your way towards the top.</p>
+            <a class="game-link" href="https://play.google.com/store/apps/details?id=com.vraxis.kickoffstar" target="_blank" rel="noopener">Play on Google Play <span>↗</span></a>
+          </div>
+        </article>
+        <article class="game-card reveal">
+          <div class="game-art art-magnate"><div class="hotel-tower"></div><div class="game-label">Build an empire. Leave a legacy.</div></div>
+          <div class="game-info">
+            <div class="status">In development</div>
+            <h3>Magnate Hotel</h3>
+            <p>Turn a single property into a hospitality empire. Make the calls, manage the details and build a legacy.</p>
+            <a class="game-link" href="mailto:Kazadijoel36@gmail.com?subject=Magnate%20Hotel%20updates">Follow development <span>↗</span></a>
+          </div>
+        </article>
+        <article class="game-card reveal">
+          <div class="game-art art-continuance"><div class="maze"></div><div class="maze-core"></div><div class="game-label">Think carefully. Nothing is simple.</div></div>
+          <div class="game-info">
+            <div class="status">In development</div>
+            <h3>Continuance</h3>
+            <p>A psychological puzzle experience where perception is tested, patterns shift and every trial asks more of you.</p>
+            <a class="game-link" href="mailto:Kazadijoel36@gmail.com?subject=Continuance%20updates">Follow development <span>↗</span></a>
+          </div>
+        </article>
+      </div>
     </section>
-    <footer>
-      <a href="https://vraxisjk36.github.io/kickoff-star/privacy-policy.html">Privacy policy</a>
-      <a href="mailto:Kazadijoel36@gmail.com">Contact</a>
-      <a href="/app-ads.txt">Advertising sellers</a>
-    </footer>
+
+    <section class="manifesto content" id="studio">
+      <div class="wrap manifesto-inner">
+        <div class="reveal">
+          <div class="eyebrow">Who we are</div>
+          <h2>Small studio.<br><span>Big worlds.</span></h2>
+        </div>
+        <div class="manifesto-copy reveal">
+          <p>VraxisDevs is an independent game studio focused on creating distinctive experiences across genres. We care about the details players feel: meaningful systems, memorable moments and worlds with room to grow.</p>
+          <p>Our ambition reaches beyond our own releases. We want to build a home for original ideas and, in time, help bring exciting games from other developers to players everywhere.</p>
+          <div class="values">
+            <div class="value"><strong>Originality</strong><span>Distinct ideas, made with intent.</span></div>
+            <div class="value"><strong>Craft</strong><span>Thoughtful systems and experiences.</span></div>
+            <div class="value"><strong>Possibility</strong><span>More worlds still waiting to be made.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap contact content" id="contact">
+      <div><div class="eyebrow">Have a question or an idea?</div><h2>Let's make<br><span>something matter.</span></h2><p>For player support, partnerships and studio enquiries.</p></div>
+      <a class="button button-primary" href="mailto:Kazadijoel36@gmail.com">Get in touch <span class="arrow">↗</span></a>
+    </section>
   </main>
+
+  <footer class="wrap">
+    <div>© <span id="year">2026</span> VraxisDevs. Independent games. Original worlds.</div>
+    <div class="foot-links">
+      <a href="magnate/privacy-policy.html">Magnate privacy</a>
+      <a href="https://vraxisjk36.github.io/kickoff-star/privacy-policy.html" target="_blank" rel="noopener">Kickoff Star privacy</a>
+      <a href="mailto:Kazadijoel36@gmail.com">Contact</a>
+      <a href="/app-ads.txt">app-ads.txt</a>
+    </div>
+  </footer>
+  <script>
+    const menuButton=document.getElementById('menu-toggle');
+    const nav=document.getElementById('site-nav');
+    menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation')});
+    nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
 </body>
 </html>
